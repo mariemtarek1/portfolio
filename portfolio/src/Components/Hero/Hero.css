@@ -1,0 +1,228 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-content {
+  text-align: left;
+}
+
+.hero-greeting {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.hero-name {
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-main);
+  letter-spacing: -1px;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+}
+
+.hero-description {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 620px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-btn {
+  padding: 0.85rem 2rem;
+  font-size: 0.95rem;
+}
+
+.btn-icon-right {
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover .btn-icon-right {
+  transform: translateX(4px);
+}
+
+.hero-socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.social-icon:hover {
+  background: var(--primary-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.25);
+}
+
+/* Floating profile image styling */
+.hero-image-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-glow {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  background: var(--primary-gradient);
+  filter: blur(55px);
+  opacity: 0.22;
+  border-radius: 50%;
+  z-index: 1;
+  animation: float-glow 8s infinite alternate ease-in-out;
+}
+
+.profile-frame {
+  position: relative;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.35), rgba(0, 194, 255, 0.35));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-main);
+  z-index: 2;
+  animation: float-profile 6s infinite ease-in-out;
+  overflow: hidden;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: var(--card-bg);
+}
+
+@keyframes float-profile {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes float-glow {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate(-10px, 10px) scale(1.1);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.18;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-name {
+    font-size: 2.8rem;
+  }
+  .hero-subtitle {
+    font-size: 1.7rem;
+  }
+  .profile-frame {
+    width: 260px;
+    height: 260px;
+  }
+  .profile-glow {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 3.5rem;
+  }
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+  .hero-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    order: 2;
+  }
+  .hero-buttons {
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .hero-btn {
+    width: 100%;
+    max-width: 270px;
+  }
+  .hero-socials {
+    justify-content: center;
+  }
+  .hero-image-wrapper {
+    order: 1;
+  }
+  .profile-frame {
+    width: 220px;
+    height: 220px;
+  }
+  .profile-glow {
+    width: 200px;
+    height: 200px;
+  }
+}
